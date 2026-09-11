@@ -10,22 +10,22 @@
 
 		xdg.enable = true;
 		xdg.userDirs = let
-			docs = "${config.home.homeDirectory}/docs";
-			misc = "${config.home.homeDirectory}/xdg-misc";
+			docs = "${config.home.homeDirectory}/documents";
 		in {
 			enable = true;
 
 			createDirectories = true;
-			download = "${config.home.homeDirectory}/downloads";
 			
+			download = "${config.home.homeDirectory}/downloads";
 			documents = docs;
 			pictures = docs;
 			videos = docs;
 			music = docs;
 
-			desktop = "${misc}/desktop";
-			templates = "${misc}/templates";
-			publicShare = "${misc}/public";
+			projects = "${config.home.homeDirectory}/projects";
+			desktop = null;
+			templates = null;
+			publicShare = null;
 		};
 		
 		programs.zoxide = {

@@ -26,7 +26,7 @@
 		xdg.portal.enable = true;
 		home.packages = [
 			pkgs.fuzzel
-			pkgs.kanshi
+			#pkgs.kanshi
 			pkgs.dconf # Required for gnome/gtk/dconf.settings
 			pkgs.wl-clipboard
 			cliphist
@@ -35,7 +35,7 @@
 			home.sessionVariables = {
 				NIXOS_OZONE_WL = "1";
 			};
-
+/*
 		systemd.user.services.kanshi = {
 			Unit = {
 				Description = "Kanshi background service";
@@ -54,26 +54,8 @@
 				WantedBy = [ "graphical-session.target" ];
 			};
 		};
+		*/
 		
-		systemd.user.services.wayland-wallpaper = {
-			Unit = {
-				Description = "Wallpaper background service";
-				BindsTo = [ "graphical-session.target" ];
-				After = [ "graphical-session.target" ];
-			};
-
-			Service = {
-				Type = "simple";
-				ExecEnvironment = "XDG_SESSION_TYPE=wayland";
-				ExecStart = "${lib.getExe pkgs.swaybg} --image ${self + /resources/wallpapers/fw-ascii-hand.png} --mode fit --color 000000";
-				Restart="on-failure";
-			};
-
-			Install = {
-				WantedBy = [ "graphical-session.target" ];
-			};
-		};
-
 		systemd.user.services.cliphist = {
 			Unit = {
 				Description = "Cliphist service";
