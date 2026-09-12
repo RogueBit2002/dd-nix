@@ -1,8 +1,8 @@
 { ... }: {
 	flake.homeModules.wallpaper = { pkgs, config, options, lib, ... }: let
-		cfg = config.programs.wallpaper;
+		cfg = config.wayland.wallpaper;
 	in {
-		options.programs.wallpaper = {
+		options.wayland.wallpaper = {
 			enable = lib.mkEnableOption "Enable simple wallpaper";
 
 			image = lib.mkOption {

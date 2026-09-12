@@ -1,15 +1,17 @@
 { inputs, ... }: {
-	flake.nixosModules.home-manager = { ... }: {
-		imports = [ inputs.home-manager.nixosModules.default ];
 
-		environment.pathsToLink = [
-			"/share/applications" # home-manager
-			"/share/xdg-desktop-portal" # home-manager
-		];
+	_module.args.mkHomeFromNixos = 
+		nixos:
+		user: 
+		{ extraSpecialArgs ? { }, modules ? [ ] }: 
+		inputs.home-manager.lib.homeManagerConfiguration {
+			pkgs = nixos.pkgs;
+			inherit extraSpecialArgs;
 
-		home-manager = {
-			useGlobalPkgs = true;
-			useUserPackages = true;
+			modules = [({ ... }: {
+				home.username = user;
+  				home.homeDirectory = nixos.config.users.users.${user}.home;
+			})] ++ modules;
 		};
-	};
+
 }

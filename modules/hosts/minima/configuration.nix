@@ -5,7 +5,6 @@
 			self.nixosModules.common
 
 			inputs.impermanence.nixosModules.impermanence
-			self.nixosModules.home-manager
 
 			self.nixosModules.sops
 			self.nixosModules.nix
@@ -19,7 +18,8 @@
 				system.stateVersion = "26.05";
 	
 				networking.hostName = "minima";
-				
+				networking.domain = "crowsnest.sh";
+
 				services.upower.enable = true;				
 				services.fwupd.enable = true;
 
@@ -43,30 +43,34 @@
 				systemd.network.enable = true;
 				networking.useNetworkd = true;
 				networking.useDHCP = true;
-
-				home-manager.sharedModules = [
-					self.homeModules.minima-base
-				];
-
-				home-manager.users.roguebit = { ... }: {
-					imports = [
-						self.homeModules.window-manager
-						self.homeModules.graphical
-						self.homeModules.wallpaper
-					];
-					
-					home.packages = with pkgs; [
-						impala
-					];
-
-					programs.wallpaper = {
-						enable = true;
-						image = self + /resources/wallpapers/windows-wave-black.png;
-					};
-
-					home.stateVersion = "26.05";
-				};
 			})
 		];
 	};
+
+	flake.homeModules.minima-base = { pkgs, lib, ... }: {	
+		
+		services.kanshi.enable = true;
+		
+		services.kanshi.settings = [
+			{
+				output = {
+					criteria = "eDP-1";
+					scale = 1.6;
+					mode = "2880x1920@120.00000";
+				};
+			}
+
+			{
+				profile = {
+					name = "standalone";
+					outputs = [
+						{
+							criteria = "eDP-1";
+						}
+					];
+				};
+			}
+		];
+	};
+
 }

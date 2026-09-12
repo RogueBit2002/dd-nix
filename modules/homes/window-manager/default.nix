@@ -19,7 +19,7 @@
 			
 			terminal = "${lib.getExe pkgs.app2unit} -- ${lib.getExe terminal}";
 			launcher = "${lib.getExe pkgs.fuzzel} --launch-prefix='${lib.getExe pkgs.app2unit} --'";
-			clipboard = "${lib.getExe cliphist} list | ${lib.getExe pkgs.fuzzel} --dmenu | ${lib.getExe cliphist} decode | ${lib.getExe' pkgs.wl-clipboard "wl-copy"}";
+			clipboard = "${lib.getExe config.services.cliphist.package} list | ${lib.getExe pkgs.fuzzel} --dmenu | ${lib.getExe cliphist} decode | ${lib.getExe' pkgs.wl-clipboard "wl-copy"}";
 			inherit font-family;
 		};
 
@@ -35,45 +35,5 @@
 			home.sessionVariables = {
 				NIXOS_OZONE_WL = "1";
 			};
-/*
-		systemd.user.services.kanshi = {
-			Unit = {
-				Description = "Kanshi background service";
-				BindsTo = [ "graphical-session.target" ];
-				After = [ "graphical-session.target" ];
-			};
-
-			Service = {
-				Type = "simple";
-				ExecEnvironment = "XDG_SESSION_TYPE=wayland";
-				ExecStart = "${lib.getExe pkgs.kanshi} --config ${./kanshi.conf}";
-				Restart="on-failure";
-			};
-
-			Install = {
-				WantedBy = [ "graphical-session.target" ];
-			};
-		};
-		*/
-		
-		systemd.user.services.cliphist = {
-			Unit = {
-				Description = "Cliphist service";
-				BindsTo = [ "graphical-session.target" ];
-				After = [ "graphical-session.target" ];
-			};
-
-			Service = {
-				Type = "simple";
-				ExecEnvironment = "XDG_SESSION_TYPE=wayland";
-				ExecStart = "${lib.getExe' pkgs.wl-clipboard "wl-paste"} --watch ${lib.getExe cliphist} store";
-				Restart="on-failure";
-			};
-
-			Install = {
-				WantedBy = [ "graphical-session.target" ];
-			};
-
-		};
 	};
 }

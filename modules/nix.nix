@@ -1,4 +1,4 @@
-{ withSystem, ... }: {
+{ withSystem, foo, ... }: {
 	flake.nixosModules.nix = { config, ... }: {
 		nixpkgs.pkgs = withSystem config.nixpkgs.hostPlatform.system ({ pkgs, ... }: pkgs );
 
