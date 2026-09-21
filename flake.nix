@@ -22,23 +22,7 @@
 		sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 	};
 
-	outputs = { ... }@inputs: inputs.flake-parts.lib.mkFlake
+	outputs = inputs: inputs.flake-parts.lib.mkFlake
 		{ inherit inputs; }
-		{
-			systems = [ "x86_64-linux" ];
-			imports = [
-				({ inputs, ... }: {
-					perSystem = { system, ... }: {
-						_module.args.pkgs = import inputs.nixpkgs {
-							inherit system;
-							config.allowUnfree = true;
-						};
-					};
-				})
-
-				inputs.home-manager.flakeModules.home-manager
-
-				(inputs.import-tree ./modules)
-			];
-		};
+		(inputs.import-tree.filterNot (inputs.nixpkgs.lib.hasInfix "/.") ./modules);
 }

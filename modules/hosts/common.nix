@@ -4,11 +4,6 @@
 		services.dbus.implementation = "broker";
 		programs.ssh.startAgent = true;
 
-		boot.kernelPackages = lib.mkForce pkgs.linuxPackages_7_1;
-		boot.loader.systemd-boot.enable = true;
- 		boot.loader.efi.canTouchEfiVariables = true;
-
-
 		environment.systemPackages = with pkgs; [
 			wget
 			dig

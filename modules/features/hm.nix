@@ -13,5 +13,4 @@
   				home.homeDirectory = nixos.config.users.users.${user}.home;
 			})] ++ modules;
 		};
-
 }

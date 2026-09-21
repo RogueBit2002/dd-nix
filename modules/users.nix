@@ -4,6 +4,10 @@
 		sops.secrets."roguebit/hashedPassword".neededForUsers = true;
 
 		users.mutableUsers = false;
+
+		# Not setting a password = root login disabled
+		users.users.root = { };
+
 		users.users.roguebit = {
 			isNormalUser = true;
 			extraGroups = [ "wheel" ];

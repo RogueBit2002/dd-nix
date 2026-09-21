@@ -4,7 +4,10 @@
 		self.nixosConfigurations.minima 
 		"roguebit"
 		{
-			modules = [ self.homeModules."roguebit@minima" ];
+			modules = [ 
+				self.homeModules.minima
+				self.homeModules."roguebit@minima"
+			];
 		};
 
 	flake.homeModules."roguebit@minima" = { ... }: {

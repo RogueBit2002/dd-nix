@@ -1,11 +1,11 @@
 { ... }: {
 	flake.homeModules.yazi-file-picker = { pkgs, lib, config, ... }: {
-xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-termfilechooser ];
-		xdg.portal.config.common = {
-			"org.freedesktop.impl.portal.FileChooser" = "termfilechooser";
-		};
+			xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-termfilechooser ];
+			xdg.portal.config.common = {
+				"org.freedesktop.impl.portal.FileChooser" = "termfilechooser";
+			};
 
-		xdg.configFile."xdg-desktop-portal-termfilechooser/config".text = ''
+			xdg.configFile."xdg-desktop-portal-termfilechooser/config".text = ''
 [filechooser]
 cmd=${pkgs.writeShellScript "yazi-picker.sh" ''
 
@@ -37,7 +37,7 @@ else
     set -- --chooser-file="$out" "$path"
 fi
 
-command="${lib.getExe config.programs.kitty.package} --title "foobarbaz" -- ${lib.getExe config.programs.yazi.package}"
+command="${lib.getExe config.programs.kitty.package} --title "File picker" -- ${lib.getExe config.programs.yazi.package}"
 
 for arg in "$@"; do
     # escape double quotes
