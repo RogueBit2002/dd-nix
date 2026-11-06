@@ -19,6 +19,7 @@
 			self.nixosModules.boot
 			self.nixosModules.pipewire
 			self.nixosModules.essentials
+			self.nixosModules.virtualization
 		];
 
 		system.stateVersion = "26.05";
@@ -32,6 +33,9 @@
 		services.fwupd.enable = true;
 
 		services.upower.enable = true;	
+
+		programs.btop.enable = true;
+
 		powerManagement.cpuFreqGovernor = "powersave";
 
 		environment.persistence."/persist" = {
@@ -63,7 +67,7 @@
 				};
 			};
 		};
-
+		
 		services.keyd = {
 			enable = true;
 

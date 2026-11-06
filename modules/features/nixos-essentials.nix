@@ -27,6 +27,8 @@
 			sops
 			unzip
 			lm_sensors
+			lsof
+			inotify-tools
 		];
 
 		security.sudo.extraConfig = ''

@@ -7,6 +7,7 @@
 			modules = [ 
 				self.homeModules.minima
 				self.homeModules."roguebit@minima"
+				self.homeModules.steam
 			];
 		};
 
