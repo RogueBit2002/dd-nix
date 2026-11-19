@@ -33,7 +33,5 @@
 				"sidebar.verticalTabs.dragToPinPromo.dismissed" = true;
 			};	
 		};
-		
-
 	};
 }

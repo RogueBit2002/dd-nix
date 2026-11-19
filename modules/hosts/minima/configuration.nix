@@ -34,7 +34,6 @@
 
 		services.upower.enable = true;	
 
-		programs.btop.enable = true;
 
 		powerManagement.cpuFreqGovernor = "powersave";
 
@@ -84,6 +83,10 @@
 		};
 
 		services.fprintd.enable = true;
+
+		environment.systemPackages = with pkgs; [
+			btop
+		];
 	};
 
 

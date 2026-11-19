@@ -3,7 +3,7 @@
 		
 		config = lib.mkIf config.programs.discord.enable {
 			
-			systemd.user.services.steam-autostart = {
+			systemd.user.services.discord-autostart = {
 				Unit = {
 					Description = "Discord autostart";
 					BindsTo = [ "graphical-session.target" ];
