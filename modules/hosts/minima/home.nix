@@ -4,7 +4,7 @@
 			{
 				output = {
 					criteria = "eDP-1";
-					scale = 1.6;
+					scale = 1.5;
 					mode = "2880x1920@120.00000";
 				};
 			}

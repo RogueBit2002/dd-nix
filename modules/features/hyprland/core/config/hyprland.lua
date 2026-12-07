@@ -1,8 +1,8 @@
 hl = hl
 
-mainMod = "SUPER"
+MainMod = "SUPER"
 
-hl.bind(mainMod .. " + CTRL + Backspace", hl.dsp.exec_cmd("uwsm stop"))
+hl.bind(MainMod .. " + CTRL + Backspace", hl.dsp.exec_cmd("uwsm stop"))
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
@@ -65,7 +65,7 @@ hl.monitor({
 })
 
 
-hl.bind(mainMod .. " + Q", hl.dsp.window.close())
+hl.bind(MainMod .. " + Q", hl.dsp.window.close())
 
 --[[hl.window_rule({
 	name = "steam-game-patches",
@@ -73,5 +73,3 @@ hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 	immediate = true,
 	content = "game"
 })]]
-
-require("layout").setup({ modifier = mainMod, animation = { speed = 3, bezier = "easeOutExpo" } })

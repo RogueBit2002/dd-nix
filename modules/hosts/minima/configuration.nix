@@ -61,7 +61,7 @@
 			useTextGreeter = true;
 			settings = {
 				default_session = {
-					command = "${lib.getExe pkgs.tuigreet} --remember --remember-user-session --time";
+					command = "${lib.getExe pkgs.tuigreet} --remember --time --cmd bash";
         			user = "greeter";
 				};
 			};

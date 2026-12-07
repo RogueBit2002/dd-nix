@@ -2,7 +2,7 @@
 	flake.homeModules.hyprland-lua-bundles = { config, pkgs, lib, ... }: let
 		cfg = config.wayland.windowManager.hyprland.lua-bundles;
 	in {	
-		options.wayland.windowManager.hyprland.lua-bundles = {
+		options.wayland.windowManager.hyprland.lua-bundles = lib.mkOption {
 			type = lib.types.listOf lib.types.path;
 			default = [];
 		};
