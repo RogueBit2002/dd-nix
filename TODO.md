@@ -1,10 +1,11 @@
 # TODO
 
-## Minima
 
-- top bar
+
+- otter-launcher alternative
 - cursor
-- new wm (friendship with hyprland ended)
-- noise supression on mic
-- fuzzel theming
+- cleaning up flake
+- configuring foot
+- research best ".desktop" derivation implementation
+- configure waybar
 

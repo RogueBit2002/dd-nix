@@ -1,5 +1,5 @@
-{ self, inputs, ... }: {
-	flake.homeModules.minimal = { pkgs, lib, config, ... }: let
+{ self, ... }: {
+	flake.homeModules.minimal = { pkgs, lib, config, has-wifi ? false, has-bluetooth ? false, ... }: let
 		system = pkgs.stdenv.hostPlatform.system;
 	in {
 		
@@ -50,6 +50,11 @@
 		programs.neovim.defaultEditor = true;
 
 		programs.yazi.enable = true;
-		programs.yazi.enableBashIntegration = true;	
+		programs.yazi.enableBashIntegration = true;
+
+		programs.wiremix.enable = true;
+		programs.impala.enable = has-wifi;
+
+		home.packages = lib.optional has-bluetooth pkgs.bluetui;
 	};
 }

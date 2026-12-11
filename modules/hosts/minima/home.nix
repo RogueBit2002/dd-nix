@@ -1,5 +1,10 @@
 { ... }: {
-	flake.homeModules.minima = { pkgs, lib, ... }: {		
+	flake.homeModules.minima = { pkgs, lib, ... }: {
+		_module.args = {
+			has-wifi = true;
+			has-bluetooth = true;
+		};
+
 		services.kanshi.settings = [
 			{
 				output = {

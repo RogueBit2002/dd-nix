@@ -4,12 +4,8 @@
 	in {
 		imports = [
 			self.homeModules.graphical
-			self.homeModules.window-manager
 			self.homeModules.wallpaper
-			self.homeModules.impala
-			self.homeModules.hyprland-lua-bundles
 
-			inputs.otter-launcher.homeModules.default
 		];
 		
 		wayland.wallpaper = {
@@ -32,24 +28,38 @@
 			enable = true;
 			package = inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.opencode;
 		};
+		
+		programs.waybar = {
+			enable = true;
+			settings.main = {
+				layer = "top";
+				position = "left";
 
-		systemd.user.services."kitty-bar" = {
-			Unit = {
-				Description = "Kitty bar";
-				BindsTo = [ "graphical-session.target" ];
-				After = [ "graphical-session.target" ];
+				width = 50;
+				exclusive = true;
+				passthrough = false;
+
+				modules-left = [ "clock" ];
+				modules-center = [];
+				modules-right = [];
+
+				clock = {
+					format = "{:%H\n%M}";
+					tooltip-format = "{:%A, %d %B %Y}";
+				};
 			};
 
-			Service = {
-				Type = "simple";
-				ExecEnvironment = "XDG_SESSION_TYPE=wayland";
-				ExecStart = "${lib.getExe' config.programs.kitty.package "kitten"} panel --edge left --layer top --columns 6 sleep infinity";
-				Restart="on-failure";
-			};
+			style = ''
 
-			Install.WantedBy = [ "graphical-session.target" ];
-
+			'';
+			systemd.enable = true;
+			systemd.targets = [ "graphical-session.target" ];
 		};
+
+		systemd.user.targets."foo" = {
+			Unit.Description = "Just for testing!";
+		};
+		
 		systemd.user.services."launcher-kitty-server" = {
 			Unit = {
 				Description = "Kitty launcher server";
@@ -60,59 +70,47 @@
 			Service = {
 				Type = "simple";
 				ExecEnvironment = "XDG_SESSION_TYPE=wayland";
-				ExecStart = "${lib.getExe config.programs.kitty.package} --start-as hidden --listen-on unix:$XDG_RUNTIME_DIR/kitty-launcher.sock --override allow_remote_control=socket-only";
+				ExecStart = let
+					cfg = pkgs.writeText "kitty-shell.conf" ''
+auto_reload_config -1
+
+remember_window_size no
+
+clear_all_shortcuts yes
+allow_remote_control socket-only
+resize_debounce_time 0 0
+
+# map super+p remote_control detach-window
+					'';
+				in "${lib.getExe config.programs.kitty.package} --start-as hidden --listen-on unix:$XDG_RUNTIME_DIR/kitty-launcher.sock --config ${cfg}";
 				Restart="on-failure";
 			};
 
 			Install.WantedBy = [ "graphical-session.target" ];
 		};
 
-		programs.otter-launcher = {
-			enable = true;
-			settings = {
-				general = {
-					empty_module = "app";
-				};
-				modules = [
-					{
-						prefix = "app";
-						description = "Run fsel";
-						cmd = "${lib.getExe pkgs.fsel} --detach --uwsm";
-					}
-					{
-						prefix = "wf";
-						description = "Wifi manager";
-						cmd = "${lib.getExe pkgs.impala}";
-					}
-					{
-						prefix = "am";
-						description = "Audio mixing";
-						cmd = "${lib.getExe self.packages.${system}.wiremix}";
-					}
-					{
-						prefix = "gg";
-						description = "Online search";
-						cmd = "xdg-open https://noai.duckduckgo.com/?q='{}'";
-						with_argument = true;
-						url_uncode = true;
-						unbind_proc = true;
-					}
-				];
-			};
-		};
+		home.packages = [ pkgs.uwsm
+			inputs.scroll.packages.${system}.default
+			self.packages.${system}.oasis
+		];
 
 		xdg.configFile."scroll/config".text = ''
 set $mod Mod4
 
-set $term ${lib.getExe config.programs.kitty.package}
+set $term ${lib.getExe config.programs.foot.package}
 
-set $menu ${lib.getExe' config.programs.kitty.package "kitten"} @ --to unix:$XDG_RUNTIME_DIR/kitty-launcher.sock launch --type os-panel --os-panel edge=center-sized --os-panel layer=top --os-panel grab-keyboard --os-panel lines=15 --os-panel columns=40 --os-panel focus-policy=exclusive ${lib.getExe config.programs.otter-launcher.package}
+set $menu ${lib.getExe' config.programs.kitty.package "kitten"} @ --to unix:$XDG_RUNTIME_DIR/kitty-launcher.sock launch --type os-panel --os-panel edge=center-sized --os-panel layer=top --os-panel grab-keyboard --os-panel lines=15 --os-panel columns=40 --os-panel focus-policy=exclusive sh -c "kitten @ action grab_keyboard & ${lib.getExe config.programs.otter-launcher.package}"
+set $app-menu ${lib.getExe' config.programs.kitty.package "kitten"} @ --to unix:$XDG_RUNTIME_DIR/kitty-launcher.sock launch --type os-panel --os-panel edge=center-sized --os-panel layer=top --os-panel grab-keyboard --os-panel lines=15 --os-panel columns=40 --os-panel focus-policy=exclusive sh -c "kitten @ action grab_keyboard & ${lib.getExe config.programs.otter-launcher.package} app"
 
-exec uwsm finalize SWAYSOCK I3SOCK XCURSOR_SIZE XCURSOR_THEME
+#exec uwsm finalize SWAYSOCK I3SOCK XCURSOR_SIZE XCURSOR_THEME
+exec ${lib.getExe' self.packages.${system}.oasis "oasis-finalize"}
 
 bindsym --no-repeat $mod+Return exec ${lib.getExe pkgs.app2unit } -- $term
 bindsym --no-repeat $mod+r exec $menu
+bindsym --no-repeat $mod+Shift+r exec $app-menu
 bindsym --no-repeat $mod+q kill
+
+bindsym --no-repeat $mod+e exec kitty -e sh -c "echo $foo; sleep infinity"
 
 bindsym --no-repeat $mod+h focus left
 bindsym --no-repeat $mod+j focus down
@@ -146,7 +144,8 @@ bindsym --no-repeat $mod+Shift+n cycle_size h prev
 bindsym --no-repeat $mod+m cycle_size v next
 bindsym --no-repeat $mod+Shift+m cycle_size v prev
 
-bindsym --no-repeat $mod+f fullscreen
+bindsym --no-repeat $mod+f fullscreen layout
+fullscreen_on_request layout
 
 layout_default_width 0.5
 layout_default_height 1.0
@@ -168,12 +167,14 @@ input type:touchpad {
 	dwtp enabled
 }
 
-bindsym --inhibited --no-repeat $mod+Shift+e exec scrollnag -t warning -m 'Exit Sway?' -B 'Yes, exit Sway' 'uwsm stop'
+bindsym --inhibited --no-repeat $mod+Shift+e exec scrollnag -t warning -m 'Exit Sway?' -B 'Yes, exit Sway' 'systemctl --user stop $OASIS_UNIT'
 
 bindsym --no-repeat $mod+tab scale_workspace overview
 
 default_border pixel 2
 default_floating_border pixel 2
+gaps inner 2
+gaps outer 4
 
 focus_follows_mouse no
 floating_modifier $mod normal
@@ -192,10 +193,7 @@ animations {
 }
 			'';
 
-		home.packages = [ pkgs.uwsm
-			inputs.scroll.packages.${pkgs.stdenv.hostPlatform.system}.default
-		];
-
+		
 
 	};
 }
