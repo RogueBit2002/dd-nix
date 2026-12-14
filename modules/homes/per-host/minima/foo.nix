@@ -114,8 +114,9 @@ set $app-menu ${lib.getExe' config.programs.kitty.package "kitten"} @ --to unix:
 
 #exec uwsm finalize SWAYSOCK I3SOCK XCURSOR_SIZE XCURSOR_THEME
 #exec ${lib.getExe' self.packages.${system}.oasis "oasis-finalize"}
-#exec oasis start "scrollmsg exit" sh -c "scrollmsg -t subscribe '[]' || true" && oasis upgrade WAYLAND_DISPLAY DISPLAY SWAYSOCK SCROLLSOCK
+exec oasis start "scrollmsg exit" sh -c "scrollmsg -t subscribe '[]' || true" && oasis upgrade WAYLAND_DISPLAY DISPLAY SWAYSOCK SCROLLSOCK
 
+#bindsym --no-repeat $mod+Return exec xair --parent="$(oasis unit)" -- $term
 bindsym --no-repeat $mod+Return exec $term
 bindsym --no-repeat $mod+r exec $menu
 bindsym --no-repeat $mod+Shift+r exec $app-menu

@@ -56,9 +56,13 @@ done < <(env -0)
 mkdir -p "$runtime_dir"
 mkdir -p "$XDG_RUNTIME_DIR/oasis/by-wl"
 
-ln -sfn "$XDG_RUNTIME_DIR/oasis/by-id/$id" "$XDG_RUNTIME_DIR/oasis/by-wl/$wl"
-printf '%s' "$WAYLAND_DISPLAY" > "$XDG_RUNTIME_DIR/oasis/by-id/$OASIS_SHELL_ID/wayland"
-echo "$unit" > "$runtime_dir/unit"
+ln -sfn \
+	"$XDG_RUNTIME_DIR/oasis/by-id/$id" \
+	"$XDG_RUNTIME_DIR/oasis/by-wl/$wl"
+
+printf '%s' "$WAYLAND_DISPLAY" > "$XDG_RUNTIME_DIR/oasis/by-id/$id/wayland"
+
+printf '%s' "$unit" > "$runtime_dir/unit"
 
 systemd-run --user \
 	--unit "$unit" \

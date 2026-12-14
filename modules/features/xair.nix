@@ -10,6 +10,8 @@
 			text = ''
 parent="''${XAIR_PARENT:-graphical-session.target}"
 timeout="''${XAIR_TIMEOUT:-3}"
+run_always=0
+
 while [[ $# -gt 0 ]]; do
 	case "$1" in
 		--parent)
@@ -27,6 +29,10 @@ while [[ $# -gt 0 ]]; do
 			}
 			timeout="$2"
 			shift 2
+			;;
+		--run-always)
+			run_always=1
+			shift 1
 			;;
 		--)
 			shift
@@ -48,17 +54,27 @@ if [[ $# -eq 0 ]]; then
 fi
 
 if ! systemctl --user is-active --quiet "$parent"; then
-	echo "Parent unit not active" >&2
-	exit 1
+	if [[ "$run_always" -eq 0 ]]; then
+		echo "Parent unit not active and --run-always not specified" >&2
+		exit 1
+	fi
+
+	parent=""
 fi
 
 unit="xair-$$" # TODO: Improve naming
 
+args=()
+
+if [[ -n "$parent" ]]; then
+	args+=("--property=PartOf=$parent")
+	args+=("--property=After=$parent")
+fi
+
 exec systemd-run --user \
 	--scope \
 	--unit "$unit" \
-	--property PartOf="$parent" \
-	--property After="$parent" \
+	"''${args[@]}" \
 	--property TimeoutStopSec="$timeout" \
 	"$@"
 '';
