@@ -14,6 +14,8 @@
 		};
 
 		services.kanshi.enable = true;
+		systemd.user.services.kanshi.Unit.Requires = lib.mkForce []; # Kanshi shouldn't require anything
+
 		services.cliphist = {
 			enable = true;
 			extraOptions = [
@@ -63,7 +65,7 @@
 		systemd.user.services."launcher-kitty-server" = {
 			Unit = {
 				Description = "Kitty launcher server";
-				BindsTo = [ "graphical-session.target" ];
+				PartOf = [ "graphical-session.target" ];
 				After = [ "graphical-session.target" ];
 			};
 
@@ -103,7 +105,8 @@ set $menu ${lib.getExe' config.programs.kitty.package "kitten"} @ --to unix:$XDG
 set $app-menu ${lib.getExe' config.programs.kitty.package "kitten"} @ --to unix:$XDG_RUNTIME_DIR/kitty-launcher.sock launch --type os-panel --os-panel edge=center-sized --os-panel layer=top --os-panel grab-keyboard --os-panel lines=15 --os-panel columns=40 --os-panel focus-policy=exclusive sh -c "kitten @ action grab_keyboard & ${lib.getExe config.programs.otter-launcher.package} app"
 
 #exec uwsm finalize SWAYSOCK I3SOCK XCURSOR_SIZE XCURSOR_THEME
-exec ${lib.getExe' self.packages.${system}.oasis "oasis-finalize"}
+#exec ${lib.getExe' self.packages.${system}.oasis "oasis-finalize"}
+exec oasis-start "scrollmsg exit" sh -c "scrollmsg -t subscribe '[]' || true" && oasis-upgrade WAYLAND_DISPLAY DISPLAY SWAYSOCK SCROLLSOCK
 
 bindsym --no-repeat $mod+Return exec ${lib.getExe pkgs.app2unit } -- $term
 bindsym --no-repeat $mod+r exec $menu
@@ -167,7 +170,7 @@ input type:touchpad {
 	dwtp enabled
 }
 
-bindsym --inhibited --no-repeat $mod+Shift+e exec scrollnag -t warning -m 'Exit Sway?' -B 'Yes, exit Sway' 'systemctl --user stop $OASIS_UNIT'
+bindsym --inhibited --no-repeat $mod+Shift+e exec scrollnag -t warning -m 'Exit Sway?' -B 'Yes, exit Sway' 'oasis-stop'
 
 bindsym --no-repeat $mod+tab scale_workspace overview
 

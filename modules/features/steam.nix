@@ -19,7 +19,7 @@
 			systemd.user.services.steam-autostart = {
 				Unit = {
 					Description = "Steam autostart";
-					BindsTo = [ "graphical-session.target" ];
+					PartOf = [ "graphical-session.target" ];
 					After = [ "graphical-session.target" ];
 				};
 

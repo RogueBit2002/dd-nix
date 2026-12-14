@@ -14,7 +14,7 @@
 			systemd.user.services.wayland-wallpaper = {
 				Unit = {
 					Description = "Wallpaper background service";
-					BindsTo = [ "graphical-session.target" ];
+					PartOf = [ "graphical-session.target" ];
 					After = [ "graphical-session.target" ];
 				};
 
