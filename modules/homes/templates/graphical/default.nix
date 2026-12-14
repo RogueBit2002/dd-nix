@@ -102,7 +102,7 @@
 #						cmd = "${lib.getExe pkgs.fsel} --detach --uwsm";
 cmd = pkgs.writeShellScript "" ''
 ${lib.getExe' config.programs.kitty.package "kitten"} @ resize-os-window --action os-panel --self --no-response --incremental lines=30 columns=50
-exec ${lib.getExe pkgs.fsel} --detach --uwsm
+exec ${lib.getExe pkgs.fsel} --detach --launch-prefix "xair -- "
 '';
 					}
 					{

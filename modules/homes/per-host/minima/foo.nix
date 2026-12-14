@@ -35,7 +35,7 @@
 			enable = true;
 			settings.main = {
 				layer = "top";
-				position = "left";
+				position = "right";
 
 				width = 50;
 				exclusive = true;
@@ -58,10 +58,6 @@
 			systemd.targets = [ "graphical-session.target" ];
 		};
 
-		systemd.user.targets."foo" = {
-			Unit.Description = "Just for testing!";
-		};
-		
 		systemd.user.services."launcher-kitty-server" = {
 			Unit = {
 				Description = "Kitty launcher server";
@@ -94,9 +90,21 @@ resize_debounce_time 0 0
 		home.packages = [ pkgs.uwsm
 			inputs.scroll.packages.${system}.default
 			self.packages.${system}.oasis
+			self.packages.${system}.xair
 		];
 
+		home.pointerCursor = {
+			enable = true;
+			name = "Bibata-Modern-Classic";
+    		package = pkgs.bibata-cursors;
+    		size = 20;
+			
+			gtk.enable = true;
+		};
+
 		xdg.configFile."scroll/config".text = ''
+
+seat * xcursor_theme ${config.home.pointerCursor.name} ${builtins.toString config.home.pointerCursor.size}
 set $mod Mod4
 
 set $term ${lib.getExe config.programs.foot.package}
@@ -106,9 +114,9 @@ set $app-menu ${lib.getExe' config.programs.kitty.package "kitten"} @ --to unix:
 
 #exec uwsm finalize SWAYSOCK I3SOCK XCURSOR_SIZE XCURSOR_THEME
 #exec ${lib.getExe' self.packages.${system}.oasis "oasis-finalize"}
-exec oasis-start "scrollmsg exit" sh -c "scrollmsg -t subscribe '[]' || true" && oasis-upgrade WAYLAND_DISPLAY DISPLAY SWAYSOCK SCROLLSOCK
+#exec oasis start "scrollmsg exit" sh -c "scrollmsg -t subscribe '[]' || true" && oasis upgrade WAYLAND_DISPLAY DISPLAY SWAYSOCK SCROLLSOCK
 
-bindsym --no-repeat $mod+Return exec ${lib.getExe pkgs.app2unit } -- $term
+bindsym --no-repeat $mod+Return exec $term
 bindsym --no-repeat $mod+r exec $menu
 bindsym --no-repeat $mod+Shift+r exec $app-menu
 bindsym --no-repeat $mod+q kill
@@ -170,7 +178,7 @@ input type:touchpad {
 	dwtp enabled
 }
 
-bindsym --inhibited --no-repeat $mod+Shift+e exec scrollnag -t warning -m 'Exit Sway?' -B 'Yes, exit Sway' 'oasis-stop'
+bindsym --inhibited --no-repeat $mod+Shift+e exec scrollnag -t warning -m 'Exit Sway?' -B 'Yes, exit Sway' 'oasis stop'
 
 bindsym --no-repeat $mod+tab scale_workspace overview
 
