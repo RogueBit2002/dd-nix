@@ -1,2 +1,0 @@
-declare -x PATH="/run/wrappers/bin:/home/roguebit/.nix-profile/bin:/nix/profile/bin:/home/roguebit/.local/state/nix/profile/bin:/etc/profiles/per-user/roguebit/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin"
-declare -x PATH="/run/wrappers/bin:/home/roguebit/.nix-profile/bin:/nix/profile/bin:/home/roguebit/.local/state/nix/profile/bin:/etc/profiles/per-user/roguebit/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin"
